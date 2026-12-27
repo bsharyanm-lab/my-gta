@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101829">
+  <title>Night Drive — Лос-Пальмас</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cash" viewBox="0 0 24 24"><path d="M2 5h20v12H2zM5 20h14M2 9a4 4 0 0 0 4-4m12 0a4 4 0 0 0 4 4M2 13a4 4 0 0 1 4 4m12 0a4 4 0 0 1 4-4"/><circle cx="12" cy="11" r="2.8"/></symbol>
+    <symbol id="cup" viewBox="0 0 24 24"><path d="M6.5 3h11v6a5.5 5.5 0 0 1-11 0zM6 5H2q0 7 5.5 7m10-7H22q0 7-5.5 7M12 15v5m-5 1h10"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3v.1"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="garage" viewBox="0 0 24 24"><path d="M2 21V7l10-4 10 4v14M6 21V10h12v11M6 14h12M6 18h12"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5 3.8q0-1.6 1.5-.8l14 8.2q1.4.8 0 1.6L6.5 21q-1.5.8-1.5-.8z"/></symbol>
+    <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="car" viewBox="0 0 24 24"><path d="m2 12 3-7h14l3 7v6H2zM3 11h18M5 18v2m14-2v2M5 14.5h2m10 0h2"/></symbol>
+    <symbol id="foot" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="m5 11 2-3 5-1 4 5h4M12 8l-3 6 5 2 1 6M9 14l-3 5H2"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  </svg>
+  <canvas id="world"></canvas>
+  <main id="lobby">
+    <canvas id="skyline"></canvas>
+    <div id="cover"><canvas class="avatar" width="1000" height="1000"></canvas></div>
+    <header>
+      <button class="square" id="back" aria-label="В меню" hidden><svg><use href="#left"/></svg></button>
+      <div class="stats"><svg><use href="#cash"/></svg><b id="money">$0</b><i></i><svg><use href="#cup"/></svg><b id="best">0 м</b></div>
+    </header>
+    <section id="home">
+      <div class="city"><svg><use href="#pin"/></svg>ЛОС-ПАЛЬМАС</div>
+      <svg id="logo" role="img" aria-label="Night Drive" viewBox="-5 -3 438 185">
+        <defs>
+          <linearGradient id="ice" x2="0" y2="100%"><stop stop-color="#fff"/><stop offset="1" stop-color="#ebe9df"/></linearGradient>
+          <linearGradient id="gold" x2="0" y2="100%"><stop stop-color="#ffdc54"/><stop offset="1" stop-color="#ffa608"/></linearGradient>
+        </defs>
+        <g transform="translate(43 0) skewX(-14)" fill-rule="evenodd">
+          <path fill="url(#ice)" d="M0 84V0H30L53 45V0H79V84H50L26 39V84ZM87 0H116V84H87ZM137 0H212V21H152V63H184V52H166V35H212V72L200 84H136L124 72V13ZM220 0H248V31H278V0H306V84H278V52H248V84H220ZM313 0H392V22H367V84H338V22H313Z"/>
+          <path fill="url(#gold)" d="M0 91H68L80 103V163L68 175H0ZM27 112V154H52V112ZM87 91H156L167 102V132L155 143L172 175H141L127 146H114V175H87ZM114 111V127H140V111ZM177 91H205V175H177ZM210 91H239L252 148L266 91H295L270 175H233ZM300 91H374V111H327V123H368V141H327V155H374V175H300Z"/>
+        </g>
+      </svg>
+      <div class="actions">
+        <button class="cta yellow" id="start"><span><svg><use href="#play"/></svg>Играть</span></button>
+        <button class="cta" id="shop"><span><svg><use href="#garage"/></svg>Гараж</span></button>
+      </div>
+    </section>
+    <section id="workshop" hidden>
+      <div class="selection">
+        <h1>Гараж</h1>
+        <div class="carousel">
+          <button class="square" id="prev" aria-label="Назад"><svg><use href="#left"/></svg></button>
+          <canvas id="model" width="500" height="240"></canvas>
+          <button class="square" id="next" aria-label="Вперёд"><svg><use href="#left"/></svg></button>
+        </div>
+        <strong id="modelName"></strong>
+        <small id="spec"></small>
+        <button class="cta yellow" id="choose"><span></span></button>
+      </div>
+      <div id="upgrades"></div>
+    </section>
+  </main>
+  <section id="game" hidden>
+    <div id="profile">
+      <canvas width="140" height="140" class="avatar"></canvas>
+      <div><div id="stars">★★★★★</div><div id="life"><div></div></div><b id="score"></b></div>
+    </div>
+    <div id="notice"></div>
+    <div id="stick" aria-label="Джойстик"><div></div></div>
+    <div id="controls">
+      <button id="switch"><svg><use href="#foot"/></svg><span>Выйти</span></button>
+      <button id="hand" data-action="hand"><b>Ⓟ</b>Ручник</button>
+      <button id="brake" data-action="brake"><i></i>Тормоз</button>
+      <button id="gas" data-action="gas"><i></i>Газ</button>
+    </div>
+    <div id="speed"><b></b> км/ч</div>
+  </section>
+  <nav>
+    <button class="square" id="sound" aria-label="Звук"><svg><use href="#mute"/></svg></button>
+    <button class="square" id="more" aria-label="Как играть"><svg><use href="#help"/></svg></button>
+  </nav>
+  <aside id="overlay" hidden>
+    <div class="panel">
+      <h1 id="heading"></h1>
+      <p id="details"></p>
+      <div class="actions">
+        <button id="resume" class="cta yellow"><span></span></button>
+        <button id="finish" class="cta"><span>В меню</span></button>
+      </div>
+    </div>
+  </aside>
+  <div id="rotate">
+    <svg viewBox="0 0 64 64"><rect x="17" y="6" width="30" height="52" rx="5" transform="rotate(-45 32 32)"/><path d="M35 6a23 23 0 0 1 23 23l-6-6m-23 35A23 23 0 0 1 6 35l6 6"/></svg>
+    Поверните телефон
+    <small>Игра работает в горизонтальном режиме</small>
+  </div>
+</body>
+</html>
