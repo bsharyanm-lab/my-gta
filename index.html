@@ -61,7 +61,11 @@
         <small id="spec"></small>
         <button class="cta yellow" id="choose"><span></span></button>
       </div>
-      <div id="upgrades"></div>
+      <div id="garageSide">
+        <div id="tabs"><button id="tuningTab" aria-pressed="true">Тюнинг</button><button id="jobsTab" aria-pressed="false">Контракты</button></div>
+        <div id="upgrades"></div>
+        <div id="jobs" hidden></div>
+      </div>
     </section>
   </main>
   <section id="game" hidden>
@@ -71,6 +75,7 @@
     </div>
     <canvas id="radar" width="240" height="240" aria-label="Мини-карта"></canvas>
     <div id="arrows"><button id="turnL" data-action="left" aria-label="Влево">◄</button><button id="turnR" data-action="right" aria-label="Вправо">►</button></div>
+    <div id="contract"><i></i><strong></strong><b></b></div>
     <div id="notice"></div>
     <div id="stick" aria-label="Джойстик"><div></div></div>
     <div id="controls">
@@ -87,6 +92,9 @@
     <div id="hints"><span><kbd>WASD</kbd> / ↑↓←→ <em id="moveHint"></em></span><span><kbd>Shift</kbd> <em id="shiftHint"></em></span><span><kbd>Space</kbd> <em id="spaceHint"></em></span><span><kbd>E</kbd> <em id="useHint"></em></span></div>
   </section>
   <nav>
+    <button class="square" id="view" aria-label="Переключить камеру" aria-pressed="true">
+      <svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>
+    </button>
     <button class="square" id="sound" aria-label="Звук"><svg><use href="#mute"/></svg></button>
     <button class="square" id="more" aria-label="Как играть"><svg><use href="#help"/></svg></button>
   </nav>
