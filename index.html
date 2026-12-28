@@ -67,21 +67,24 @@
   <section id="game" hidden>
     <div id="profile">
       <canvas width="140" height="140" class="avatar"></canvas>
-      <div><div id="stars">★★★★★</div><div id="life"><div></div></div><b id="score"></b></div>
+      <div><div id="stars">★★★★★</div><div id="hp"><b></b><div id="life"><div></div></div></div><b id="score"></b></div>
     </div>
     <canvas id="radar" width="240" height="240" aria-label="Мини-карта"></canvas>
-    <div id="arrows"><button id="turnL" data-action="left" aria-label="Влево">←</button><button id="turnR" data-action="right" aria-label="Вправо">→</button></div>
+    <div id="arrows"><button id="turnL" data-action="left" aria-label="Влево">◄</button><button id="turnR" data-action="right" aria-label="Вправо">►</button></div>
     <div id="notice"></div>
     <div id="stick" aria-label="Джойстик"><div></div></div>
     <div id="controls">
       <button id="switch"><svg><use href="#foot"/></svg><span>Выйти</span></button>
       <button id="nitro" data-action="nitro"><i></i><svg viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7z" fill="currentColor"/></svg>Нитро</button>
+      <button id="jump" data-action="jump"><svg viewBox="0 0 24 24"><path d="M12 17V3M5 10l7-7 7 7M4 21h16" stroke-width="2.8"/></svg>Прыжок</button>
       <button id="sprint" data-action="sprint"><i></i><svg><use href="#foot"/></svg>Бег</button>
       <button id="hand" data-action="hand"><b>Ⓟ</b>Ручник</button>
       <button id="brake" data-action="brake"><svg viewBox="0 0 24 24"><path d="M12 3v17m-8-8 8 8 8-8" stroke-width="3"/></svg>Тормоз</button>
       <button id="gas" data-action="gas"><i></i>Газ</button>
     </div>
-    <div id="speed"><b></b> км/ч</div>
+    <button id="enterBay" hidden><svg><use href="#garage"/></svg>В гараж</button>
+    <div id="instruments"><div id="speed"><b></b> км/ч</div><div id="charge"><span></span><i></i></div></div>
+    <div id="hints"><span><kbd>WASD</kbd> / ↑↓←→ <em id="moveHint"></em></span><span><kbd>Shift</kbd> <em id="shiftHint"></em></span><span><kbd>Space</kbd> <em id="spaceHint"></em></span><span><kbd>E</kbd> <em id="useHint"></em></span></div>
   </section>
   <nav>
     <button class="square" id="sound" aria-label="Звук"><svg><use href="#mute"/></svg></button>
@@ -91,7 +94,7 @@
     <div class="panel">
       <h1 id="heading"></h1>
       <p id="details"></p>
-      <div id="settings"><button id="look"></button><button id="steering"></button></div>
+      <div id="settings"><button id="look"></button><button id="steering"></button><button id="camera"></button></div>
       <div class="actions">
         <button id="resume" class="cta yellow"><span></span></button>
         <button id="finish" class="cta"><span>В меню</span></button>
